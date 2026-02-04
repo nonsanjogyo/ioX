@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="purpose_set" content="release_12" />
+  <meta name="purpose_id" content="RP02" />
+  <meta name="pattern_id" content="RL04-STK" />
+  <meta name="canvas" content="1920x1080" />
+  <title>Slide02 — Release RP02</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --slide-w: 1920px; --slide-h: 1080px;
+      --bg: #0a0a0a; --accent: #00d2ff; --text: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: 'Pretendard', sans-serif; 
+      background: #000; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      height: 100vh; 
+      overflow: hidden; 
+    }
+    .slide-container { 
+      width: var(--slide-w); 
+      height: var(--slide-h); 
+      transform-origin: center center; 
+      position: relative; 
+      overflow: hidden; 
+      background: var(--bg); 
+      color: var(--text); 
+      padding: 80px; 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center; 
+    }
+    
+    .question-wrap { border-left: 12px solid var(--accent); padding-left: 50px; margin-bottom: 60px; }
+    .label { font-size: 1.8rem; font-weight: 800; color: var(--accent); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
+    h2 { font-size: 5rem; font-weight: 900; line-height: 1.2; letter-spacing: -2px; }
+
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+    .choice-item { background: rgba(255,255,255,0.05); padding: 50px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
+    .choice-item h3 { font-size: 2.8rem; font-weight: 800; margin-bottom: 15px; color: var(--accent); }
+    .choice-item p { font-size: 1.8rem; color: rgba(255,255,255,0.7); line-height: 1.4; }
+    
+    .footer-note { margin-top: 60px; font-size: 1.5rem; opacity: 0.5; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="slide-container" id="container">
+    <div class="question-wrap" data-slot="HERO">
+      <div class="label">Critical Question</div>
+      <h2>여러분의 진짜 경쟁자는<br>옆자리 동기인가요, 아니면 알고리즘인가요?</h2>
+    </div>
+
+    <div class="choices" data-slot="DRIVERS">
+      <div class="choice-item">
+        <h3>A. Operation Expert</h3>
+        <p>현장의 변수를 몸으로 막아내는<br>전통적 물류 실행자</p>
+      </div>
+      <div class="choice-item">
+        <h3>B. System Architect</h3>
+        <p>AI와 데이터를 설계하여<br>현장을 통제하는 미래 기획자</p>
+      </div>
+    </div>
+
+    <div class="footer-note" data-slot="FOOTER">
+      * 2026년 물류 시장은 지능형 자동화율 65% 돌파를 목전에 두고 있습니다.
+    </div>
+  </div>
+
+  <script>
+    // 화면 크기에 맞춰 슬라이드 크기를 자동으로 조절해주는 함수입니다.
+    function fit(){
+      const c = document.getElementById('container');
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      c.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fit); 
+    fit();
+  </script>
+</body>
+</html>
